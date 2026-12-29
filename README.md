@@ -26,7 +26,7 @@ Expected to work on other jailbroken Kindles exposing `/sys/class/power_supply/b
 ## Installation
 
 ### Option 1: Download Release ZIP (Recommended)
-1. Download `batteryguard.koplugin-v1.0.0.zip` from the [Releases](https://github.com/daylight555/batteryguard.koplugin/releases) page.
+1. Download the latest `batteryguard.koplugin-v1.1.0.zip` from the [Latest Release](https://github.com/daylight555/batteryguard.koplugin/releases/latest) page.
 2. Extract the `batteryguard.koplugin` folder into your Kindle's:
    ```text
    /Internal Storage/koreader/plugins/batteryguard.koplugin/

@@ -61,6 +61,7 @@ L10n.strings = {
         kv_charging_node = "硬件 charging 节点",
         kv_safe_node = "安全慢充节点",
         kv_bg_mode = "退出后后台接管",
+        kv_version = "插件版本",
         kv_refresh = "刷新实时数据",
         kv_refresh_hint = "点击刷新",
 
@@ -151,6 +152,7 @@ L10n.strings = {
         kv_charging_node = "Sysfs charging Node",
         kv_safe_node = "Safe Charging Node",
         kv_bg_mode = "Background on Exit",
+        kv_version = "Plugin Version",
         kv_refresh = "Refresh Live Metrics",
         kv_refresh_hint = "Tap to refresh",
 

@@ -26,7 +26,7 @@
 ## 安装方法
 
 ### 方式一：下载 Release 压缩包（推荐）
-1. 前往 [Releases](https://github.com/daylight555/batteryguard.koplugin/releases) 下载 `batteryguard.koplugin-v1.0.0.zip`。
+1. 前往 [最新发布页](https://github.com/daylight555/batteryguard.koplugin/releases/latest) 下载 `batteryguard.koplugin-v1.1.0.zip`。
 2. 解压出 `batteryguard.koplugin` 文件夹，放到 Kindle 的：
    ```text
    /Internal Storage/koreader/plugins/batteryguard.koplugin/

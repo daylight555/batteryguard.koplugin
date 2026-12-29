@@ -30,6 +30,7 @@ local PAUSED_FILE = "/tmp/batteryguard.paused"
 local STATE_FILE = "/tmp/batteryguard.state"
 local SETTINGS_FILE = DataStorage:getSettingsDir() .. "/batteryguard.lua"
 local HISTORY_CSV = DataStorage:getSettingsDir() .. "/batteryguard_history.csv"
+local PLUGIN_VERSION = "1.1.0"
 local POLL_INTERVAL_SEC = 30
 local LOG_INTERVAL_SEC = 21600 -- 6 hours
 
@@ -380,6 +381,34 @@ function BatteryGuard:stopForegroundPoll()
     end
 end
 
+local function ensureMenuOrder()
+    local order_modules = {
+        "ui/elements/filemanager_menu_order",
+        "ui/elements/reader_menu_order",
+    }
+    for _, mod_name in ipairs(order_modules) do
+        pcall(function()
+            local order = require(mod_name)
+            if type(order) ~= "table" or type(order.tools) ~= "table" then
+                return
+            end
+            for _, id in ipairs(order.tools) do
+                if id == "batteryguard" then
+                    return
+                end
+            end
+            local insert_idx = #order.tools + 1
+            for i, id in ipairs(order.tools) do
+                if id == "more_tools" then
+                    insert_idx = i
+                    break
+                end
+            end
+            table.insert(order.tools, insert_idx, "batteryguard")
+        end)
+    end
+end
+
 function BatteryGuard:init()
     self:loadSettings()
     self.supported = isHardwareSupported()
@@ -391,6 +420,7 @@ function BatteryGuard:init()
         end
     end
 
+    ensureMenuOrder()
     self.ui.menu:registerToMainMenu(self)
     self:onDispatcherRegisterActions()
 
@@ -560,6 +590,7 @@ function BatteryGuard:showStatusPage()
         { self:tr("kv_charging_node"), tostring(hw.charging_node) },
         { self:tr("kv_safe_node"), (hw.safe_charging_node == 1) and self:tr("node_on") or self:tr("node_off") },
         { self:tr("kv_bg_mode"), bg_str },
+        { self:tr("kv_version"), "v" .. PLUGIN_VERSION },
         "----------------------------",
         {
             self:tr("kv_refresh"),
